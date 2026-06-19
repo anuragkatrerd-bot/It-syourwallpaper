@@ -173,16 +173,16 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pt-24 pb-20 md:pt-32 md:pb-28">
+    <section className="relative overflow-hidden pt-10 pb-8 sm:pt-16 sm:pb-12 md:pt-24 md:pb-20 lg:pt-32 lg:pb-28">
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6 text-foreground">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-4 md:mb-6 text-foreground">
               What's the{" "}
               <span className="text-indigo font-serif italic">wallpaper</span>{" "}
               you've{" "}
@@ -190,17 +190,17 @@ export function Hero() {
               but{" "}
               <span className="text-gold">never found?</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
+            <p className="text-base md:text-lg lg:text-xl text-muted-foreground mb-6 md:mb-8 leading-relaxed max-w-lg">
               Share your{" "}
               <strong className="font-semibold text-foreground">idea, mood, story,</strong>{" "}
               or reference images. We'll understand your vision and create a wallpaper that feels{" "}
               <strong className="font-semibold text-foreground">truly yours.</strong>
             </p>
-            <div className="flex flex-col sm:flex-row items-start gap-4">
+            <div className="flex flex-row sm:flex-row items-center gap-3">
               <Button
                 onClick={() => scrollTo("request")}
                 size="lg"
-                className="w-full sm:w-auto rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-base shadow-md hover:shadow-lg transition-all duration-300"
+                className="flex-1 sm:flex-none rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-300"
                 data-testid="button-hero-primary"
               >
                 Share Your Vision
@@ -209,19 +209,20 @@ export function Hero() {
                 onClick={() => scrollTo("how-it-works")}
                 variant="outline"
                 size="lg"
-                className="w-full sm:w-auto rounded-full px-8 py-6 text-base border-border hover:bg-secondary/50 transition-all duration-300"
+                className="flex-1 sm:flex-none rounded-full px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base border-border hover:bg-secondary/50 transition-all duration-300"
                 data-testid="button-hero-secondary"
               >
-                See How It Works
+                How It Works
               </Button>
             </div>
           </motion.div>
 
+          {/* Mockup — hidden on mobile to reduce scroll, visible md+ */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-            className="relative lg:h-[600px] flex items-center justify-center"
+            className="hidden md:flex relative md:h-[420px] lg:h-[520px] items-center justify-center"
           >
             <WallpaperMockup />
           </motion.div>

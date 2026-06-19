@@ -150,10 +150,10 @@ const wallpaperArts = [WallpaperArt1, WallpaperArt2, WallpaperArt3, WallpaperArt
 
 export function Stories() {
   return (
-    <section id="stories" className="py-24 bg-secondary/20 border-y border-border/30">
+    <section id="stories" className="py-12 md:py-20 lg:py-24 bg-secondary/20 border-y border-border/30">
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="max-w-2xl mb-16">
-          <h2 className="text-3xl md:text-4xl mb-4">
+        <div className="max-w-2xl mb-8 md:mb-14">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl mb-3 md:mb-4">
             <strong style={{ color: "hsl(225 45% 32%)" }}>Stories</strong>{" "}
             <span className="font-normal text-muted-foreground">over pixels</span>
           </h2>
@@ -162,7 +162,7 @@ export function Stories() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           {content.stories.cards.map((card, i) => {
             const Art = wallpaperArts[i];
             return (
@@ -172,9 +172,9 @@ export function Stories() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-card border border-border/50 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row gap-6 hover:shadow-md transition-shadow"
+                className="bg-card border border-border/50 rounded-2xl p-4 md:p-6 lg:p-8 flex flex-row gap-4 md:gap-6 hover:shadow-md transition-shadow"
               >
-                <div className="flex-1 space-y-4">
+                <div className="flex-1 space-y-2 md:space-y-4">
                   <div>
                     <div
                       className="text-xs font-bold tracking-widest uppercase mb-1"
@@ -206,8 +206,8 @@ export function Stories() {
                   </div>
                 </div>
 
-                {/* Wallpaper preview with real SVG art */}
-                <div className="w-full sm:w-28 shrink-0 aspect-[9/16] sm:aspect-auto sm:h-44 rounded-xl overflow-hidden border border-border/30 shadow-sm">
+                {/* Wallpaper preview */}
+                <div className="w-16 sm:w-20 md:w-28 shrink-0 aspect-[9/16] rounded-xl overflow-hidden border border-border/30 shadow-sm">
                   <Art />
                 </div>
               </motion.div>

@@ -11,9 +11,9 @@ export function Pricing() {
   };
 
   return (
-    <section id="pricing" className="py-24 bg-background">
+    <section id="pricing" className="py-12 md:py-20 lg:py-24 bg-background">
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="text-center mb-16 max-w-2xl mx-auto">
+        <div className="text-center mb-8 md:mb-14 max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl mb-4 font-serif">
             Simple, <strong style={{ color: "hsl(225 45% 32%)" }}>honest</strong> pricing.
           </h2>
@@ -22,11 +22,11 @@ export function Pricing() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
           {content.pricing.packages.map((pkg, i) => (
             <div
               key={i}
-              className={`bg-card border rounded-3xl p-8 flex flex-col ${
+              className={`bg-card border rounded-2xl md:rounded-3xl p-5 md:p-7 lg:p-8 flex flex-col ${
                 i === 1 ? "shadow-md relative" : "shadow-sm"
               }`}
               style={{
@@ -42,10 +42,10 @@ export function Pricing() {
                 </div>
               )}
 
-              <h3 className="text-2xl font-serif mb-1" style={{ color: "hsl(225 45% 32%)" }}>
+              <h3 className="text-lg md:text-xl lg:text-2xl font-serif mb-1" style={{ color: "hsl(225 45% 32%)" }}>
                 {pkg.name}
               </h3>
-              <p className="text-sm mb-4 min-h-[36px]" style={{ color: "hsl(220 10% 45%)" }}>
+              <p className="text-xs md:text-sm mb-3 md:mb-4 min-h-[28px] md:min-h-[36px]" style={{ color: "hsl(220 10% 45%)" }}>
                 {pkg.description}
               </p>
 

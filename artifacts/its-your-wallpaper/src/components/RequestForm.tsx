@@ -103,9 +103,9 @@ export function RequestForm() {
 
   if (isSubmitted) {
     return (
-      <section id="request" className="py-24 bg-background">
+      <section id="request" className="py-12 md:py-20 lg:py-24 bg-background">
         <div className="container mx-auto max-w-3xl px-4 text-center">
-          <div className="bg-card border border-border/60 rounded-3xl p-12 shadow-sm flex flex-col items-center">
+          <div className="bg-card border border-border/60 rounded-3xl p-6 md:p-10 lg:p-12 shadow-sm flex flex-col items-center">
             <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-6">
               <CheckCircle2 className="w-10 h-10 text-primary" />
             </div>
@@ -127,16 +127,16 @@ export function RequestForm() {
   }
 
   return (
-    <section id="request" className="py-24 bg-background">
+    <section id="request" className="py-12 md:py-20 lg:py-24 bg-background">
       <div className="container mx-auto max-w-2xl px-4">
-        <div className="mb-10 text-center">
-          <h2 className="text-3xl md:text-4xl mb-3 font-serif">Share Your Vision</h2>
+        <div className="mb-6 md:mb-10 text-center">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl mb-3 font-serif">Share Your Vision</h2>
           <p className="text-muted-foreground">
             Take your time. The more you share, the better we craft.
           </p>
         </div>
 
-        <div className="bg-card border border-border/60 rounded-3xl p-6 md:p-10 shadow-sm">
+        <div className="bg-card border border-border/60 rounded-2xl md:rounded-3xl p-4 md:p-8 lg:p-10 shadow-sm">
           <StepIndicator current={step} total={STEPS.length} />
 
           <div className="mb-6">

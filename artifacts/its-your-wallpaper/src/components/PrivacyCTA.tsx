@@ -80,7 +80,7 @@ export function PrivacyCTA() {
       <div className="grid grid-cols-1 md:grid-cols-2 min-h-[480px]">
 
         {/* Left: Privacy */}
-        <div id="privacy" className="bg-card border-r border-border/40 py-20 px-10 md:px-14 flex flex-col justify-center">
+        <div id="privacy" className="bg-card border-r border-border/40 py-10 md:py-16 lg:py-20 px-6 md:px-10 lg:px-14 flex flex-col justify-center">
           <div className="flex items-center gap-3 mb-6">
             <div
               className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
@@ -110,7 +110,7 @@ export function PrivacyCTA() {
         </div>
 
         {/* Right: Final CTA with wallpaper background */}
-        <div className="relative overflow-hidden flex flex-col justify-center py-20 px-10 md:px-14">
+        <div className="relative overflow-hidden flex flex-col justify-center py-10 md:py-16 lg:py-20 px-6 md:px-10 lg:px-14">
           {/* SVG wallpaper background */}
           <CtaBackground />
 
