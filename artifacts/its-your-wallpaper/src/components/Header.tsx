@@ -5,6 +5,7 @@ import { FcGoogle } from "react-icons/fc";
 import { LogOut } from "lucide-react";
 import { useAuth, mockGoogleSignIn } from "@/context/AuthContext";
 import { useState } from "react";
+import { NavRabbit } from "@/components/NavRabbit";
 
 export function Header() {
   const { user, signIn, signOut } = useAuth();
@@ -17,8 +18,10 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md transition-all duration-300">
-      <div className="container mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md transition-all duration-300 overflow-hidden">
+      {/* Wandering rabbit */}
+      <NavRabbit />
+      <div className="relative container mx-auto max-w-6xl px-4 h-16 flex items-center justify-between z-10">
         {/* Logo */}
         <Link href="/" className="text-foreground hover:opacity-80 transition-opacity">
           <span style={{ fontFamily: "'Dancing Script', cursive", fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1 }}>

@@ -14,27 +14,27 @@ function GeometricBackground() {
       {/* Large hollow hexagon — top left */}
       <polygon
         points="80,20 140,20 170,72 140,124 80,124 50,72"
-        fill="none" stroke="hsl(225 45% 32% / 0.08)" strokeWidth="1.5"
+        fill="none" stroke="hsl(225 45% 28% / 0.22)" strokeWidth="1.8"
       />
       <polygon
         points="80,20 140,20 170,72 140,124 80,124 50,72"
-        fill="hsl(225 45% 32% / 0.03)"
+        fill="hsl(225 45% 28% / 0.07)"
       />
       {/* Small hexagon nested */}
       <polygon
         points="95,42 125,42 140,68 125,94 95,94 80,68"
-        fill="none" stroke="hsl(38 55% 48% / 0.12)" strokeWidth="1"
+        fill="none" stroke="hsl(38 55% 42% / 0.28)" strokeWidth="1.2"
       />
 
       {/* Triangle cluster — upper right */}
-      <polygon points="1050,10 1100,80 1000,80" fill="none" stroke="hsl(225 45% 32% / 0.07)" strokeWidth="1.5"/>
-      <polygon points="1075,35 1112,100 1038,100" fill="hsl(38 55% 48% / 0.04)" stroke="hsl(38 55% 48% / 0.09)" strokeWidth="1"/>
-      <polygon points="1120,5 1155,60 1085,60" fill="none" stroke="hsl(225 45% 32% / 0.06)" strokeWidth="1"/>
+      <polygon points="1050,10 1100,80 1000,80" fill="none" stroke="hsl(225 45% 28% / 0.20)" strokeWidth="1.8"/>
+      <polygon points="1075,35 1112,100 1038,100" fill="hsl(38 55% 42% / 0.09)" stroke="hsl(38 55% 42% / 0.24)" strokeWidth="1.2"/>
+      <polygon points="1120,5 1155,60 1085,60" fill="none" stroke="hsl(225 45% 28% / 0.16)" strokeWidth="1.2"/>
 
       {/* Circle rings — center */}
-      <circle cx="600" cy="50" r="60" fill="none" stroke="hsl(225 45% 32% / 0.05)" strokeWidth="1.5"/>
-      <circle cx="600" cy="50" r="38" fill="none" stroke="hsl(38 55% 48% / 0.07)" strokeWidth="1"/>
-      <circle cx="600" cy="50" r="18" fill="hsl(225 45% 32% / 0.04)" stroke="hsl(225 45% 32% / 0.08)" strokeWidth="1"/>
+      <circle cx="600" cy="50" r="60" fill="none" stroke="hsl(225 45% 28% / 0.14)" strokeWidth="1.5"/>
+      <circle cx="600" cy="50" r="38" fill="none" stroke="hsl(38 55% 42% / 0.20)" strokeWidth="1.2"/>
+      <circle cx="600" cy="50" r="18" fill="hsl(225 45% 28% / 0.08)" stroke="hsl(225 45% 28% / 0.22)" strokeWidth="1.2"/>
 
       {/* Diagonal line grid — left quarter */}
       {[-40, -20, 0, 20, 40, 60, 80].map((offset, i) => (
@@ -42,7 +42,7 @@ function GeometricBackground() {
           key={i}
           x1={200 + offset} y1={0}
           x2={300 + offset} y2={280}
-          stroke="hsl(225 45% 32% / 0.045)" strokeWidth="0.8"
+          stroke="hsl(225 45% 28% / 0.13)" strokeWidth="0.9"
         />
       ))}
 
@@ -52,18 +52,18 @@ function GeometricBackground() {
           key={i}
           x1={820 + offset} y1={0}
           x2={920 + offset} y2={280}
-          stroke="hsl(38 55% 48% / 0.05)" strokeWidth="0.8"
+          stroke="hsl(38 55% 42% / 0.14)" strokeWidth="0.9"
         />
       ))}
 
       {/* Large outlined diamond — bottom center-left */}
       <polygon
         points="350,200 400,155 450,200 400,245"
-        fill="none" stroke="hsl(225 45% 32% / 0.07)" strokeWidth="1.5"
+        fill="none" stroke="hsl(225 45% 28% / 0.20)" strokeWidth="1.8"
       />
       <polygon
         points="365,200 400,170 435,200 400,230"
-        fill="hsl(38 55% 48% / 0.04)" stroke="hsl(38 55% 48% / 0.09)" strokeWidth="1"
+        fill="hsl(38 55% 42% / 0.09)" stroke="hsl(38 55% 42% / 0.24)" strokeWidth="1.2"
       />
 
       {/* Floating dots */}
@@ -71,22 +71,22 @@ function GeometricBackground() {
         [160, 160], [220, 240], [500, 220], [680, 170], [760, 250],
         [900, 190], [970, 140], [1140, 200], [1170, 250],
       ].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={i % 2 === 0 ? 3 : 2}
-          fill={i % 3 === 0 ? "hsl(38 55% 48% / 0.15)" : "hsl(225 45% 32% / 0.10)"}
+        <circle key={i} cx={cx} cy={cy} r={i % 2 === 0 ? 3.5 : 2.5}
+          fill={i % 3 === 0 ? "hsl(38 55% 42% / 0.32)" : "hsl(225 45% 28% / 0.24)"}
         />
       ))}
 
       {/* Cross marks */}
       {[[480, 130], [730, 100], [1060, 230]].map(([cx, cy], i) => (
         <g key={i}>
-          <line x1={cx - 6} y1={cy} x2={cx + 6} y2={cy} stroke="hsl(225 45% 32% / 0.12)" strokeWidth="1.2"/>
-          <line x1={cx} y1={cy - 6} x2={cx} y2={cy + 6} stroke="hsl(225 45% 32% / 0.12)" strokeWidth="1.2"/>
+          <line x1={cx - 7} y1={cy} x2={cx + 7} y2={cy} stroke="hsl(225 45% 28% / 0.28)" strokeWidth="1.4"/>
+          <line x1={cx} y1={cy - 7} x2={cx} y2={cy + 7} stroke="hsl(225 45% 28% / 0.28)" strokeWidth="1.4"/>
         </g>
       ))}
 
       {/* Long horizontal accent lines */}
-      <line x1="0" y1="270" x2="320" y2="270" stroke="hsl(225 45% 32% / 0.06)" strokeWidth="1"/>
-      <line x1="880" y1="270" x2="1200" y2="270" stroke="hsl(38 55% 48% / 0.07)" strokeWidth="1"/>
+      <line x1="0" y1="270" x2="320" y2="270" stroke="hsl(225 45% 28% / 0.16)" strokeWidth="1.2"/>
+      <line x1="880" y1="270" x2="1200" y2="270" stroke="hsl(38 55% 42% / 0.18)" strokeWidth="1.2"/>
     </svg>
   );
 }
