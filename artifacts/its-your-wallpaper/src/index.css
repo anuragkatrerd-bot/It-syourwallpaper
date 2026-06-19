@@ -103,122 +103,142 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 35 15% 98%;
-  --foreground: 30 15% 15%;
-  --border: 35 15% 90%;
-  --card: 35 25% 99%;
-  --card-foreground: 30 15% 15%;
-  --card-border: 35 15% 92%;
-  
-  --popover: 35 25% 99%;
-  --popover-foreground: 30 15% 15%;
-  --popover-border: 35 15% 92%;
+  /* Brand accent tokens */
+  --accent-indigo: 225 45% 32%;
+  --accent-gold: 38 55% 48%;
+  --accent-brown: 28 25% 42%;
 
-  --primary: 38 60% 48%;
-  --primary-foreground: 35 15% 98%;
+  --background: 35 18% 98%;
+  --foreground: 220 20% 15%;
+  --border: 225 12% 88%;
+  --card: 35 20% 99%;
+  --card-foreground: 220 20% 15%;
+  --card-border: 225 12% 91%;
 
-  --secondary: 35 20% 90%;
-  --secondary-foreground: 30 15% 15%;
+  --popover: 35 20% 99%;
+  --popover-foreground: 220 20% 15%;
+  --popover-border: 225 12% 91%;
 
-  --muted: 35 10% 92%;
-  --muted-foreground: 30 10% 45%;
+  /* Primary = Deep Trust Indigo */
+  --primary: 225 45% 32%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: hsl(225 45% 28%);
 
-  --accent: 245 40% 45%;
-  --accent-foreground: 35 15% 98%;
+  --secondary: 225 15% 93%;
+  --secondary-foreground: 220 20% 15%;
+  --secondary-border: hsl(225 12% 88%);
+
+  --muted: 220 12% 93%;
+  --muted-foreground: 220 10% 45%;
+  --muted-border: hsl(220 10% 88%);
+
+  /* Accent = Muted Antique Gold */
+  --accent: 38 55% 48%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: hsl(38 55% 43%);
 
   --destructive: 0 84% 60%;
-  --destructive-foreground: 35 15% 98%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 84% 55%);
 
-  --input: 35 15% 90%;
-  --ring: 38 60% 48%;
-  
-  --chart-1: 38 60% 48%;
-  --chart-2: 245 40% 45%;
-  --chart-3: 30 15% 15%;
-  --chart-4: 35 20% 90%;
-  --chart-5: 35 10% 92%;
+  --input: 225 12% 91%;
+  --ring: 225 45% 32%;
 
-  --sidebar: 35 25% 99%;
-  --sidebar-foreground: 30 15% 15%;
-  --sidebar-border: 35 15% 92%;
-  --sidebar-primary: 38 60% 48%;
-  --sidebar-primary-foreground: 35 15% 98%;
-  --sidebar-accent: 35 20% 90%;
-  --sidebar-accent-foreground: 30 15% 15%;
-  --sidebar-ring: 38 60% 48%;
+  --chart-1: 225 45% 32%;
+  --chart-2: 38 55% 48%;
+  --chart-3: 220 20% 15%;
+  --chart-4: 225 15% 93%;
+  --chart-5: 220 12% 93%;
+
+  --sidebar: 35 20% 99%;
+  --sidebar-foreground: 220 20% 15%;
+  --sidebar-border: 225 12% 91%;
+  --sidebar-primary: 225 45% 32%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 225 15% 93%;
+  --sidebar-accent-foreground: 220 20% 15%;
+  --sidebar-ring: 225 45% 32%;
 
   --radius: 0.5rem;
-  
-  --shadow-2xs: 0px 1px 2px 0px hsl(30 8% 15% / 0.05);
-  --shadow-xs: 0px 1px 2px 0px hsl(30 8% 15% / 0.05);
-  --shadow-sm: 0px 1px 3px 0px hsl(30 8% 15% / 0.04), 0px 1px 2px -1px hsl(30 8% 15% / 0.02);
-  --shadow: 0px 4px 12px -2px hsl(30 8% 15% / 0.04), 0px 2px 4px -2px hsl(30 8% 15% / 0.02);
-  --shadow-md: 0px 8px 24px -4px hsl(30 8% 15% / 0.04), 0px 4px 8px -4px hsl(30 8% 15% / 0.02);
-  --shadow-lg: 0px 12px 32px -4px hsl(30 8% 15% / 0.04), 0px 8px 16px -4px hsl(30 8% 15% / 0.02);
-  --shadow-xl: 0px 20px 40px -4px hsl(30 8% 15% / 0.04), 0px 10px 20px -4px hsl(30 8% 15% / 0.02);
-  --shadow-2xl: 0px 24px 48px -4px hsl(30 8% 15% / 0.04);
+
+  --shadow-2xs: 0px 1px 2px 0px hsl(220 20% 15% / 0.06);
+  --shadow-xs: 0px 1px 2px 0px hsl(220 20% 15% / 0.06);
+  --shadow-sm: 0px 1px 3px 0px hsl(220 20% 15% / 0.06), 0px 1px 2px -1px hsl(220 20% 15% / 0.04);
+  --shadow: 0px 4px 12px -2px hsl(220 20% 15% / 0.07), 0px 2px 4px -2px hsl(220 20% 15% / 0.04);
+  --shadow-md: 0px 8px 24px -4px hsl(220 20% 15% / 0.08), 0px 4px 8px -4px hsl(220 20% 15% / 0.04);
+  --shadow-lg: 0px 12px 32px -4px hsl(220 20% 15% / 0.08), 0px 8px 16px -4px hsl(220 20% 15% / 0.04);
+  --shadow-xl: 0px 20px 40px -4px hsl(220 20% 15% / 0.08), 0px 10px 20px -4px hsl(220 20% 15% / 0.04);
+  --shadow-2xl: 0px 24px 48px -4px hsl(220 20% 15% / 0.08);
 }
 
 .dark {
-  /* Kept same as light for this brand vibe */
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 35 15% 98%;
-  --foreground: 30 15% 15%;
-  --border: 35 15% 90%;
-  --card: 35 25% 99%;
-  --card-foreground: 30 15% 15%;
-  --card-border: 35 15% 92%;
-  
-  --popover: 35 25% 99%;
-  --popover-foreground: 30 15% 15%;
-  --popover-border: 35 15% 92%;
+  --accent-indigo: 225 45% 32%;
+  --accent-gold: 38 55% 48%;
+  --accent-brown: 28 25% 42%;
 
-  --primary: 38 60% 48%;
-  --primary-foreground: 35 15% 98%;
+  --background: 35 18% 98%;
+  --foreground: 220 20% 15%;
+  --border: 225 12% 88%;
+  --card: 35 20% 99%;
+  --card-foreground: 220 20% 15%;
+  --card-border: 225 12% 91%;
 
-  --secondary: 35 20% 90%;
-  --secondary-foreground: 30 15% 15%;
+  --popover: 35 20% 99%;
+  --popover-foreground: 220 20% 15%;
+  --popover-border: 225 12% 91%;
 
-  --muted: 35 10% 92%;
-  --muted-foreground: 30 10% 45%;
+  --primary: 225 45% 32%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: hsl(225 45% 28%);
 
-  --accent: 245 40% 45%;
-  --accent-foreground: 35 15% 98%;
+  --secondary: 225 15% 93%;
+  --secondary-foreground: 220 20% 15%;
+  --secondary-border: hsl(225 12% 88%);
+
+  --muted: 220 12% 93%;
+  --muted-foreground: 220 10% 45%;
+  --muted-border: hsl(220 10% 88%);
+
+  --accent: 38 55% 48%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: hsl(38 55% 43%);
 
   --destructive: 0 84% 60%;
-  --destructive-foreground: 35 15% 98%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 84% 55%);
 
-  --input: 35 15% 90%;
-  --ring: 38 60% 48%;
-  
-  --chart-1: 38 60% 48%;
-  --chart-2: 245 40% 45%;
-  --chart-3: 30 15% 15%;
-  --chart-4: 35 20% 90%;
-  --chart-5: 35 10% 92%;
+  --input: 225 12% 91%;
+  --ring: 225 45% 32%;
 
-  --sidebar: 35 25% 99%;
-  --sidebar-foreground: 30 15% 15%;
-  --sidebar-border: 35 15% 92%;
-  --sidebar-primary: 38 60% 48%;
-  --sidebar-primary-foreground: 35 15% 98%;
-  --sidebar-accent: 35 20% 90%;
-  --sidebar-accent-foreground: 30 15% 15%;
-  --sidebar-ring: 38 60% 48%;
-  
-  --shadow-2xs: 0px 1px 2px 0px hsl(30 8% 15% / 0.05);
-  --shadow-xs: 0px 1px 2px 0px hsl(30 8% 15% / 0.05);
-  --shadow-sm: 0px 1px 3px 0px hsl(30 8% 15% / 0.04), 0px 1px 2px -1px hsl(30 8% 15% / 0.02);
-  --shadow: 0px 4px 12px -2px hsl(30 8% 15% / 0.04), 0px 2px 4px -2px hsl(30 8% 15% / 0.02);
-  --shadow-md: 0px 8px 24px -4px hsl(30 8% 15% / 0.04), 0px 4px 8px -4px hsl(30 8% 15% / 0.02);
-  --shadow-lg: 0px 12px 32px -4px hsl(30 8% 15% / 0.04), 0px 8px 16px -4px hsl(30 8% 15% / 0.02);
-  --shadow-xl: 0px 20px 40px -4px hsl(30 8% 15% / 0.04), 0px 10px 20px -4px hsl(30 8% 15% / 0.02);
-  --shadow-2xl: 0px 24px 48px -4px hsl(30 8% 15% / 0.04);
+  --chart-1: 225 45% 32%;
+  --chart-2: 38 55% 48%;
+  --chart-3: 220 20% 15%;
+  --chart-4: 225 15% 93%;
+  --chart-5: 220 12% 93%;
+
+  --sidebar: 35 20% 99%;
+  --sidebar-foreground: 220 20% 15%;
+  --sidebar-border: 225 12% 91%;
+  --sidebar-primary: 225 45% 32%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 225 15% 93%;
+  --sidebar-accent-foreground: 220 20% 15%;
+  --sidebar-ring: 225 45% 32%;
+
+  --shadow-2xs: 0px 1px 2px 0px hsl(220 20% 15% / 0.06);
+  --shadow-xs: 0px 1px 2px 0px hsl(220 20% 15% / 0.06);
+  --shadow-sm: 0px 1px 3px 0px hsl(220 20% 15% / 0.06), 0px 1px 2px -1px hsl(220 20% 15% / 0.04);
+  --shadow: 0px 4px 12px -2px hsl(220 20% 15% / 0.07), 0px 2px 4px -2px hsl(220 20% 15% / 0.04);
+  --shadow-md: 0px 8px 24px -4px hsl(220 20% 15% / 0.08), 0px 4px 8px -4px hsl(220 20% 15% / 0.04);
+  --shadow-lg: 0px 12px 32px -4px hsl(220 20% 15% / 0.08), 0px 8px 16px -4px hsl(220 20% 15% / 0.04);
+  --shadow-xl: 0px 20px 40px -4px hsl(220 20% 15% / 0.08), 0px 10px 20px -4px hsl(220 20% 15% / 0.04);
+  --shadow-2xl: 0px 24px 48px -4px hsl(220 20% 15% / 0.08);
 }
 
 @layer base {
@@ -229,13 +249,22 @@
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight text-foreground;
   }
 }
 
 @layer utilities {
+  .text-gold {
+    color: hsl(var(--accent-gold));
+  }
+  .text-indigo {
+    color: hsl(var(--accent-indigo));
+  }
+  .text-brown {
+    color: hsl(var(--accent-brown));
+  }
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
   }
