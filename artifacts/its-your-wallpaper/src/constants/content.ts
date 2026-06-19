@@ -72,8 +72,8 @@ export const content = {
     ]
   },
   privacy: {
-    headline: "A safe space for your thoughts.",
-    body: "Your memories and ideas are yours. We treat them with care.",
+    headline: "A safe space for your thoughts and references.",
+    body: "Some wallpapers are personal — connected to your goals, memories, relationships, or emotions. We treat every request with care.",
     bullets: [
       "We will never publish your wallpaper without your consent.",
       "Your personal story and emotions stay completely private.",
@@ -82,23 +82,49 @@ export const content = {
     ]
   },
   pricing: {
-    title: "Simple, service-based pricing.",
-    subtitle: "Select a tier that matches the depth of your vision.",
+    title: "Simple, honest pricing.",
+    subtitle: "Pay only for what you need. No subscriptions, no hidden fees.",
     packages: [
       {
-        name: "Starter Custom",
-        description: "Perfect for a simple aesthetic or color mood.",
-        features: ["1 Custom Concept", "1 Device Type", "1 Round of Revision"]
+        name: "Starter",
+        description: "A clean, personal wallpaper to get you started.",
+        price: "₹25",
+        wallpapers: "2 wallpapers",
+        priceNote: null,
+        features: [
+          "2 custom wallpaper designs",
+          "1 device type",
+          "1 round of revision",
+          "Delivered in 48 hrs"
+        ]
       },
       {
-        name: "Deep Personal",
-        description: "For bringing a specific memory or emotion to life.",
-        features: ["2 Concept Variations", "2 Device Types", "2 Rounds of Revision", "Priority Support"]
+        name: "Value Pack",
+        description: "More wallpapers for different moods and moments.",
+        price: "₹60",
+        wallpapers: "5 wallpapers",
+        priceNote: null,
+        features: [
+          "5 custom wallpaper designs",
+          "2 device types",
+          "2 rounds of revision",
+          "Priority delivery",
+          "Delivered in 48 hrs"
+        ]
       },
       {
         name: "Premium Vision",
-        description: "A highly crafted piece with intricate details.",
-        features: ["3 Concept Variations", "All Device Types", "Unlimited Revisions", "Original Source Files"]
+        description: "A fully custom project shaped around your exact requirement.",
+        price: null,
+        wallpapers: null,
+        priceNote: "Depends on requirement",
+        features: [
+          "Unlimited wallpaper concepts",
+          "All device types",
+          "Unlimited revisions",
+          "Original source files",
+          "Dedicated creative session"
+        ]
       }
     ],
     cta: "Request pricing after submission"

@@ -4,10 +4,10 @@ import { TrustStrip } from "@/components/TrustStrip";
 import { HowItWorks } from "@/components/HowItWorks";
 import { RequestForm } from "@/components/RequestForm";
 import { Stories } from "@/components/Stories";
-import { PrivacySection } from "@/components/PrivacySection";
 import { Pricing } from "@/components/Pricing";
-import { FinalCTA } from "@/components/FinalCTA";
+import { PrivacyCTA } from "@/components/PrivacyCTA";
 import { Footer } from "@/components/Footer";
+import { FloatingCloud } from "@/components/FloatingCloud";
 
 export default function Home() {
   return (
@@ -20,10 +20,10 @@ export default function Home() {
         <RequestForm />
         <Stories />
         <Pricing />
-        <PrivacySection />
-        <FinalCTA />
+        <PrivacyCTA />
       </main>
       <Footer />
+      <FloatingCloud />
     </div>
   );
 }
