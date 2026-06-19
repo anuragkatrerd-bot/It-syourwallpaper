@@ -1,12 +1,138 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
+function WallpaperMockup() {
+  return (
+    <div className="relative w-full max-w-sm mx-auto" style={{ aspectRatio: "4/5" }}>
+      {/* Back card — tilted */}
+      <div
+        className="absolute inset-0 rounded-3xl border border-border/60 shadow-lg"
+        style={{
+          transform: "rotate(4deg) translateY(8px)",
+          background: "linear-gradient(145deg, hsl(225 45% 32% / 0.08) 0%, hsl(38 55% 48% / 0.12) 100%)",
+        }}
+      >
+        <svg viewBox="0 0 300 400" className="w-full h-full rounded-3xl opacity-60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="hsl(225,45%,32%)" stopOpacity="0.15"/>
+              <stop offset="100%" stopColor="hsl(38,55%,48%)" stopOpacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#bgGrad1)" rx="24"/>
+          {/* Abstract mountain silhouette */}
+          <path d="M0 320 L60 200 L120 260 L180 140 L240 220 L300 180 L300 400 L0 400Z"
+            fill="hsl(225,45%,32%)" opacity="0.12"/>
+          <path d="M0 360 L80 260 L150 310 L220 230 L300 280 L300 400 L0 400Z"
+            fill="hsl(38,55%,48%)" opacity="0.15"/>
+          <circle cx="220" cy="80" r="40" fill="hsl(38,55%,48%)" opacity="0.15"/>
+        </svg>
+      </div>
+
+      {/* Middle card — slightly tilted */}
+      <div
+        className="absolute inset-0 rounded-3xl border border-border/50 shadow-xl overflow-hidden"
+        style={{
+          transform: "rotate(-2.5deg) translateY(4px)",
+          background: "hsl(35 18% 98%)",
+        }}
+      >
+        <svg viewBox="0 0 300 400" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="hsl(225,45%,32%)" stopOpacity="0.06"/>
+              <stop offset="100%" stopColor="hsl(38,55%,48%)" stopOpacity="0.10"/>
+            </linearGradient>
+            <radialGradient id="glow2" cx="70%" cy="30%" r="50%">
+              <stop offset="0%" stopColor="hsl(38,55%,48%)" stopOpacity="0.18"/>
+              <stop offset="100%" stopColor="hsl(38,55%,48%)" stopOpacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#bgGrad2)" rx="24"/>
+          <rect width="300" height="400" fill="url(#glow2)" rx="24"/>
+          {/* Flowing lines */}
+          <path d="M-20 200 Q75 150 150 200 Q225 250 320 190"
+            stroke="hsl(225,45%,32%)" strokeOpacity="0.2" strokeWidth="1.5" fill="none"/>
+          <path d="M-20 230 Q75 180 150 230 Q225 280 320 220"
+            stroke="hsl(225,45%,32%)" strokeOpacity="0.12" strokeWidth="1" fill="none"/>
+          <path d="M-20 260 Q75 210 150 260 Q225 310 320 250"
+            stroke="hsl(38,55%,48%)" strokeOpacity="0.18" strokeWidth="1" fill="none"/>
+          <circle cx="200" cy="90" r="55" fill="hsl(38,55%,48%)" opacity="0.08"/>
+          <circle cx="200" cy="90" r="30" fill="hsl(38,55%,48%)" opacity="0.1"/>
+          {/* Goal text line placeholders */}
+          <rect x="30" y="50" width="80" height="6" rx="3" fill="hsl(225,45%,32%)" opacity="0.25"/>
+          <rect x="30" y="64" width="120" height="4" rx="2" fill="hsl(220,20%,15%)" opacity="0.10"/>
+          <rect x="30" y="74" width="90" height="4" rx="2" fill="hsl(220,20%,15%)" opacity="0.08"/>
+        </svg>
+      </div>
+
+      {/* Front card — the main phone screen */}
+      <div
+        className="absolute inset-0 rounded-3xl shadow-2xl overflow-hidden border border-border/30"
+        style={{ background: "hsl(35 18% 98%)" }}
+      >
+        <svg viewBox="0 0 300 400" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="hsl(225,45%,92%)" stopOpacity="1"/>
+              <stop offset="60%" stopColor="hsl(38,55%,93%)" stopOpacity="1"/>
+              <stop offset="100%" stopColor="hsl(35,18%,98%)" stopOpacity="1"/>
+            </linearGradient>
+            <radialGradient id="sunGrad" cx="75%" cy="28%" r="30%">
+              <stop offset="0%" stopColor="hsl(38,55%,75%)" stopOpacity="0.7"/>
+              <stop offset="50%" stopColor="hsl(38,55%,70%)" stopOpacity="0.2"/>
+              <stop offset="100%" stopColor="hsl(38,55%,48%)" stopOpacity="0"/>
+            </radialGradient>
+            <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="hsl(225,45%,40%)" stopOpacity="0.5"/>
+              <stop offset="100%" stopColor="hsl(225,45%,32%)" stopOpacity="0.8"/>
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="hsl(225,45%,55%)" stopOpacity="0.3"/>
+              <stop offset="100%" stopColor="hsl(225,45%,42%)" stopOpacity="0.5"/>
+            </linearGradient>
+          </defs>
+          {/* Sky */}
+          <rect width="300" height="400" fill="url(#skyGrad)" rx="24"/>
+          {/* Sun glow */}
+          <ellipse cx="225" cy="112" rx="90" ry="90" fill="url(#sunGrad)"/>
+          {/* Sun */}
+          <circle cx="225" cy="110" r="22" fill="hsl(38,55%,68%)" opacity="0.85"/>
+          {/* Far mountains */}
+          <path d="M-10 300 L50 200 L100 240 L160 170 L220 230 L280 180 L310 210 L310 400 L-10 400Z"
+            fill="url(#mountainGrad2)"/>
+          {/* Near mountains */}
+          <path d="M-10 340 L40 250 L90 290 L150 220 L200 270 L250 230 L310 260 L310 400 L-10 400Z"
+            fill="url(#mountainGrad)"/>
+          {/* Mist layer */}
+          <rect x="0" y="310" width="300" height="50" fill="hsl(35,18%,98%)" opacity="0.25" rx="0"/>
+          <rect x="0" y="350" width="300" height="50" fill="hsl(35,18%,98%)" opacity="0.4" rx="0"/>
+          {/* Phone status bar dots */}
+          <circle cx="150" cy="16" r="4" fill="hsl(220,20%,15%)" opacity="0.15"/>
+          <rect x="20" y="12" width="30" height="6" rx="3" fill="hsl(220,20%,15%)" opacity="0.1"/>
+          <rect x="250" y="12" width="30" height="6" rx="3" fill="hsl(220,20%,15%)" opacity="0.1"/>
+        </svg>
+
+        {/* Gold accent badge */}
+        <div
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap"
+          style={{
+            background: "hsl(38 55% 48% / 0.15)",
+            color: "hsl(38 55% 38%)",
+            border: "1px solid hsl(38 55% 48% / 0.25)",
+          }}
+        >
+          Your wallpaper
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -60,27 +186,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
             className="relative lg:h-[600px] flex items-center justify-center"
           >
-            <div className="relative w-full max-w-md aspect-[4/5] mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-tr from-secondary to-card rounded-2xl shadow-xl transform rotate-3 border border-border/50"></div>
-              <div className="absolute inset-0 bg-gradient-to-bl from-card to-background rounded-2xl shadow-lg transform -rotate-2 border border-border/60"></div>
-
-              <div className="absolute inset-0 bg-card rounded-2xl shadow-md border border-border/80 overflow-hidden flex flex-col">
-                <div className="flex-1 relative bg-secondary/30 p-8 flex flex-col justify-between">
-                  <div className="w-12 h-12 rounded-full bg-primary/20 blur-xl absolute top-8 right-8"></div>
-                  <div className="w-24 h-24 rounded-full bg-accent/10 blur-2xl absolute bottom-12 left-4"></div>
-
-                  <div className="space-y-3 relative z-10">
-                    <div className="w-16 h-1 bg-primary/40 rounded-full"></div>
-                    <div className="w-32 h-1 bg-foreground/10 rounded-full"></div>
-                    <div className="w-24 h-1 bg-foreground/10 rounded-full"></div>
-                  </div>
-
-                  <div className="relative z-10 w-full h-1/2 rounded-xl bg-gradient-to-t from-background to-secondary/50 border border-white/40 shadow-sm mt-auto backdrop-blur-sm flex items-center justify-center overflow-hidden">
-                    <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary via-transparent to-transparent"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <WallpaperMockup />
           </motion.div>
         </div>
       </div>
