@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ItsYourWallpaper"
+version = "1.0.0"
+id = "artifacts/its-your-wallpaper"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20088
+
+[services.development]
+run = "pnpm --filter @workspace/its-your-wallpaper run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/its-your-wallpaper", "run", "build" ]
+publicDir = "artifacts/its-your-wallpaper/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20088"
+BASE_PATH = "/"

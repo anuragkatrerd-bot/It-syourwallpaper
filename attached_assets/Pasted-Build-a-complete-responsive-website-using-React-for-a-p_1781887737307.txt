@@ -1,0 +1,214 @@
+Build a complete responsive website using **React** for a personalized wallpaper request service called **ItsYourWallpaper**.
+
+Use:
+
+* React
+* Vite
+* Tailwind CSS
+* Clean reusable components
+* Responsive mobile-first layout
+
+Website goal:
+Create a premium, warm, trust-first website where users feel safe sharing their thoughts, emotions, goals, memories, and reference images so we can create a custom wallpaper for them.
+
+This should NOT look like a generic AI wallpaper generator. Avoid words like “prompt”, “generate instantly”, or “AI tool”. The website should feel human, personal, calm, safe, and premium.
+
+Brand:
+Name: ItsYourWallpaper
+Tagline: Your vision. Your screen.
+Core message: Tell us what’s in your mind. We’ll turn it into a wallpaper made for you.
+
+Design style:
+
+* Warm white / cream / soft beige background
+* Dark charcoal text
+* Muted gold or deep indigo accent
+* Rounded cards
+* Soft shadows
+* Smooth transitions
+* Large spacing
+* Clean typography using Inter, Manrope, or Plus Jakarta Sans
+* Avoid neon, cyberpunk, gaming-heavy design, harsh gradients, or dark hacker UI
+
+Pages/Sections:
+
+1. Header
+
+* Logo: ItsYourWallpaper
+* Navigation links:
+
+  * How It Works
+  * Stories
+  * Privacy
+  * Request
+* CTA button: Share Your Vision
+* Sticky header with subtle blur background
+
+2. Hero Section
+   Headline:
+   “What’s the wallpaper you’ve always wanted but never found?”
+
+Subheadline:
+“Share your idea, mood, story, or reference images. We’ll understand your vision and create a wallpaper that feels truly yours.”
+
+Buttons:
+
+* Primary: Share Your Vision
+* Secondary: See How It Works
+
+Add a premium visual on the right side:
+
+* Abstract stacked wallpaper cards
+* Soft cream/gold/indigo tones
+* No random wallpaper gallery dump
+
+3. Trust Strip
+   Show three trust cards:
+
+* Your ideas stay private
+* Human-reviewed requests
+* Refined until it feels right
+
+4. How It Works
+   Create four clean steps:
+
+5. Tell us your vision
+   Describe your idea, emotion, goal, memory, or style.
+
+6. Share references
+   Upload images, colors, themes, or examples you like.
+
+7. We craft your wallpaper
+   We use creative tools and human review to shape your wallpaper.
+
+8. Receive and refine
+   Get your wallpaper and request small refinements if needed.
+
+9. Request Form
+   Create a beautiful multi-step form or premium long form.
+
+Fields:
+
+* Full Name
+* Email
+* WhatsApp Number
+* Device Type: Mobile, Desktop, Tablet, Both
+* Orientation: Portrait, Landscape, Square
+* What’s in your mind?
+* What should this wallpaper make you feel?
+* What should it remind you of?
+* Preferred colors
+* Things to avoid
+* Upload reference images
+* Optional: Upload your own photo
+* Consent checkbox:
+  “I understand my request and uploaded references will only be used to create my wallpaper and will not be shared publicly without my permission.”
+
+Submit button:
+“Submit My Vision”
+
+After submit, show success message:
+“Your vision has been received. We’ll review it carefully and get back to you.”
+
+For now, store form submissions in local state and log the submitted data in console. Add clear TODO comments where backend/API integration can be added later.
+
+6. Example Stories
+   Do not make this look like a normal wallpaper gallery. Make it story-based.
+
+Create four example cards:
+
+* For a startup founder chasing financial freedom
+* For a student preparing for competitive exams
+* For someone who wanted a calm reminder of discipline
+* For an anime fan who wanted something personal, not generic
+
+Each card should show:
+
+* User intention
+* Mood
+* Result concept
+* Small elegant wallpaper preview placeholder
+
+7. Privacy & Comfort Section
+   Headline:
+   “A safe space for your thoughts and references.”
+
+Text:
+“Some wallpapers are personal. They may be connected to your goals, memories, relationships, dreams, or emotions. We treat every request with care and privacy.”
+
+Add bullet points:
+
+* We do not publish your wallpaper without consent
+* We do not expose your personal story
+* We only use your information to create your requested wallpaper
+* You can ask us to delete your request data
+
+8. Pricing Section
+   Do not make pricing look cheap or like “pay per wallpaper”.
+
+Position it as custom creation service packages:
+
+* Starter Custom Wallpaper
+* Deep Personal Wallpaper
+* Premium Vision Wallpaper
+
+Use “Request pricing after submission” or “Coming soon” instead of fixed prices.
+
+Each package should feel premium and service-based.
+
+9. Final CTA
+   Headline:
+   “Your screen should feel like yours.”
+
+Subheadline:
+“Start with a thought, a feeling, a memory, or a reference. We’ll help shape it into something you’ll want to see every day.”
+
+Button:
+“Start Your Wallpaper Request”
+
+10. Footer
+    Include:
+
+* ItsYourWallpaper
+* Tagline
+* Privacy note
+* Contact placeholder email
+* Social placeholder links
+
+Functional requirements:
+
+* Smooth scroll when clicking nav links
+* Fully responsive layout
+* Form validation for required fields
+* Image upload input with preview filenames
+* Clean component structure:
+
+  * Header.jsx
+  * Hero.jsx
+  * TrustStrip.jsx
+  * HowItWorks.jsx
+  * RequestForm.jsx
+  * Stories.jsx
+  * Privacy.jsx
+  * Pricing.jsx
+  * FinalCTA.jsx
+  * Footer.jsx
+* Main App.jsx should import and arrange all sections
+* Use Tailwind CSS utility classes
+* Keep copy/content easy to edit in a constants file if possible
+* Add subtle hover effects on buttons and cards
+* Add accessible labels for form fields
+* Make it look polished enough for a real startup landing page
+
+Important tone:
+Human, warm, emotionally safe, premium, Indian-user friendly, and trustworthy.
+
+Avoid:
+
+* Too much AI language
+* Prompt box feeling
+* Cheap marketplace feeling
+* Loud animations
+* Overcrowded wallpaper gallery
+* Dark hacker UI
+* Neon cyberpunk look
