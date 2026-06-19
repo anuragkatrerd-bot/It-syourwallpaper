@@ -10,11 +10,13 @@ import { Footer } from "@/components/Footer";
 import { FloatingCloud } from "@/components/FloatingCloud";
 import { CursorFollower } from "@/components/CursorFollower";
 import { AuthProvider } from "@/context/AuthContext";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function Home() {
   return (
     <AuthProvider>
       <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
+        <PageLoader />
         <CursorFollower />
         <Header />
         <main>
