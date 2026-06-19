@@ -8,22 +8,27 @@ import { Pricing } from "@/components/Pricing";
 import { PrivacyCTA } from "@/components/PrivacyCTA";
 import { Footer } from "@/components/Footer";
 import { FloatingCloud } from "@/components/FloatingCloud";
+import { CursorFollower } from "@/components/CursorFollower";
+import { AuthProvider } from "@/context/AuthContext";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
-      <Header />
-      <main>
-        <Hero />
-        <TrustStrip />
-        <HowItWorks />
-        <RequestForm />
-        <Stories />
-        <Pricing />
-        <PrivacyCTA />
-      </main>
-      <Footer />
-      <FloatingCloud />
-    </div>
+    <AuthProvider>
+      <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
+        <CursorFollower />
+        <Header />
+        <main>
+          <Hero />
+          <TrustStrip />
+          <HowItWorks />
+          <RequestForm />
+          <Stories />
+          <Pricing />
+          <PrivacyCTA />
+        </main>
+        <Footer />
+        <FloatingCloud />
+      </div>
+    </AuthProvider>
   );
 }

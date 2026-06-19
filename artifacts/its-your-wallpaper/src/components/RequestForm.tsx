@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { UploadCloud, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
+import { useAuth, mockGoogleSignIn } from "@/context/AuthContext";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
@@ -61,6 +62,7 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
 }
 
 export function RequestForm() {
+  const { user, signIn } = useAuth();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [step, setStep] = useState(0);
   const [filenames, setFilenames] = useState<string[]>([]);
@@ -149,39 +151,50 @@ export function RequestForm() {
               {step === 0 && (
                 <div className="space-y-5 animate-in fade-in-0 slide-in-from-right-4 duration-300">
 
-                  {/* Google Sign In */}
-                  <div className="space-y-3">
-                    <button
-                      type="button"
-                      data-testid="button-google-signin"
-                      onClick={() => {
-                        // TODO: Connect to Google OAuth backend (e.g. Passport.js / Firebase Auth)
-                        // For now, this opens Google's OAuth consent screen as a placeholder
-                        console.log("Google Sign In clicked — connect OAuth backend here");
-                        window.open(
-                          "https://accounts.google.com/signin",
-                          "google-signin",
-                          "width=500,height=600,left=200,top=100"
-                        );
-                      }}
-                      className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-xl border text-sm font-medium transition-all duration-200 hover:shadow-md active:scale-[0.99]"
-                      style={{
-                        background: "white",
-                        border: "1px solid hsl(225 12% 88%)",
-                        color: "hsl(220 20% 20%)",
-                        boxShadow: "0 1px 3px hsl(220 20% 15% / 0.08)",
-                      }}
-                    >
-                      <FcGoogle className="w-5 h-5 shrink-0" />
-                      Continue with Google
-                    </button>
-
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1 h-px" style={{ background: "hsl(225 12% 88%)" }} />
-                      <span className="text-xs font-medium" style={{ color: "hsl(220 10% 60%)" }}>or fill in manually</span>
-                      <div className="flex-1 h-px" style={{ background: "hsl(225 12% 88%)" }} />
+                  {/* Google Sign In — hidden once signed in */}
+                  {!user && (
+                    <div className="space-y-3">
+                      <button
+                        type="button"
+                        data-testid="button-google-signin"
+                        onClick={() => mockGoogleSignIn(signIn)}
+                        className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-xl border text-sm font-medium transition-all duration-200 hover:shadow-md active:scale-[0.99]"
+                        style={{
+                          background: "white",
+                          border: "1px solid hsl(225 12% 88%)",
+                          color: "hsl(220 20% 20%)",
+                          boxShadow: "0 1px 3px hsl(220 20% 15% / 0.08)",
+                        }}
+                      >
+                        <FcGoogle className="w-5 h-5 shrink-0" />
+                        Continue with Google
+                      </button>
+                      <div className="flex items-center gap-3">
+                        <div className="flex-1 h-px" style={{ background: "hsl(225 12% 88%)" }} />
+                        <span className="text-xs font-medium" style={{ color: "hsl(220 10% 60%)" }}>or fill in manually</span>
+                        <div className="flex-1 h-px" style={{ background: "hsl(225 12% 88%)" }} />
+                      </div>
                     </div>
-                  </div>
+                  )}
+
+                  {/* Signed-in greeting */}
+                  {user && (
+                    <div
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl border"
+                      style={{ background: "hsl(225 45% 32% / 0.05)", borderColor: "hsl(225 45% 32% / 0.15)" }}
+                    >
+                      <span
+                        className="flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold text-white shrink-0"
+                        style={{ background: "hsl(225 45% 32%)" }}
+                      >
+                        {user.initials}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-foreground truncate">{user.name}</p>
+                        <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                      </div>
+                    </div>
+                  )}
 
                   <FormField control={form.control} name="fullName" render={({ field }) => (
                     <FormItem>
