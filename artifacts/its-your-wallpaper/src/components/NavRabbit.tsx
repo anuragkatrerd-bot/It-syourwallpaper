@@ -33,6 +33,8 @@ export function NavRabbit() {
   const [scaleX, setScaleX] = useState(1);
   const prevXRef = useRef(260);
   const [hopping, setHopping] = useState(false);
+  const [showBubble, setShowBubble] = useState(false);
+  const dismissRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const pickNext = () => {
     const minX = 180;
@@ -49,18 +51,79 @@ export function NavRabbit() {
   useEffect(() => {
     const t = setTimeout(pickNext, 600);
     return () => clearTimeout(t);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* distance-based duration so it never looks laggy or too fast */
+  const handleClick = () => {
+    setShowBubble(true);
+    setHopping(true); // excited hop on click
+    if (dismissRef.current) clearTimeout(dismissRef.current);
+    dismissRef.current = setTimeout(() => setShowBubble(false), 4000);
+  };
+
+  // Clean up on unmount
+  useEffect(() => () => {
+    if (dismissRef.current) clearTimeout(dismissRef.current);
+  }, []);
+
   const dist = Math.abs(x - prevXRef.current);
   const duration = Math.max(0.8, Math.min(2.4, dist / 180));
 
   return (
-    <AnimatePresence>
+    <>
+      {/* Speech bubble — fixed so it escapes the header's overflow:hidden */}
+      <AnimatePresence>
+        {showBubble && (
+          <motion.div
+            className="fixed z-[9997] pointer-events-none select-none"
+            style={{
+              left: Math.min(Math.max(x - 10, 10), window.innerWidth - 220),
+              top: 68,
+            }}
+            initial={{ opacity: 0, y: -6, scale: 0.88 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.92 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+          >
+            {/* Bubble body */}
+            <div
+              className="rounded-2xl px-4 py-3 shadow-lg text-sm leading-snug max-w-[210px]"
+              style={{
+                background: "white",
+                border: "1.5px solid hsl(225 45% 32% / 0.18)",
+                color: "hsl(220 20% 20%)",
+                boxShadow: "0 4px 20px hsl(225 45% 32% / 0.12), 0 1px 4px hsl(225 45% 32% / 0.08)",
+              }}
+            >
+              {/* Triangle pointer — points up toward the navbar */}
+              <div
+                className="absolute -top-2 left-5"
+                style={{
+                  width: 0, height: 0,
+                  borderLeft: "7px solid transparent",
+                  borderRight: "7px solid transparent",
+                  borderBottom: "8px solid white",
+                  filter: "drop-shadow(0 -1px 1px hsl(225 45% 32% / 0.12))",
+                }}
+              />
+              <span className="mr-1">🐰</span>
+              <span className="font-semibold" style={{ color: "hsl(225 45% 28%)" }}>
+                Hello cutie!
+              </span>
+              <br />
+              <span style={{ color: "hsl(220 12% 38%)" }}>
+                Get a few wallpapers to feed me food
+              </span>{" "}
+              <span>🥕✨</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Rabbit in navbar */}
       <motion.div
-        className="absolute top-1/2 pointer-events-none select-none"
-        style={{ translateY: "-50%" }}
+        className="absolute top-1/2 select-none cursor-pointer"
+        style={{ translateY: "-50%", zIndex: 20 }}
         animate={{
           x,
           y: hopping ? [0, -7, 0, -4, 0, -2, 0] : 0,
@@ -71,15 +134,21 @@ export function NavRabbit() {
         }}
         onAnimationComplete={() => {
           setHopping(false);
-          /* Pause a beat then pick next position */
           const pause = 300 + Math.random() * 900;
           setTimeout(pickNext, pause);
         }}
+        onClick={handleClick}
+        title="Click me!"
       >
-        <motion.div style={{ scaleX, display: "flex" }}>
+        <motion.div
+          style={{ scaleX, display: "flex" }}
+          whileHover={{ scale: 1.25 }}
+          whileTap={{ scale: 0.9, rotate: -10 }}
+          transition={{ type: "spring", stiffness: 400, damping: 15 }}
+        >
           <RabbitSVG />
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </>
   );
 }
