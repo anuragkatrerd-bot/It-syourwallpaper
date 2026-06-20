@@ -113,51 +113,51 @@ function WallpaperMockup() {
           <rect x="250" y="12" width="30" height="6" rx="3" fill="hsl(220,20%,15%)" opacity="0.1"/>
 
           {/* Large typography overlay — the wallpaper IS the message */}
-          {/* Soft scrim so text reads cleanly */}
-          <rect x="0" y="140" width="300" height="130" fill="hsl(225,45%,20%)" opacity="0.28" rx="0"/>
-
+          {/* Soft scrim so text reads cleanly — REMOVED per user request */}
+          {/* <rect x="0" y="140" width="300" height="130" fill="hsl(225,45%,20%)" opacity="0.28" rx="0"/> */}
+ 
           {/* Small label */}
           <text
             x="150" y="172"
             textAnchor="middle"
             fontFamily="'Plus Jakarta Sans', sans-serif"
-            fontSize="11"
+            fontSize="12"
             fontWeight="600"
-            letterSpacing="4"
-            fill="hsl(38,55%,78%)"
+            letterSpacing="1"
+            fill="hsl(38,55%,32%)"
             opacity="0.9"
           >
-            THIS SCREEN
+            this is place of
           </text>
-
-          {/* Big "Your" */}
+ 
+          {/* Big "Your" -> "your wallpaper" */}
           <text
             x="150" y="218"
             textAnchor="middle"
             fontFamily="'Playfair Display', serif"
-            fontSize="58"
+            fontSize="36"
             fontWeight="700"
             fontStyle="italic"
-            fill="white"
+            fill="hsl(225,45%,32%)"
             opacity="0.95"
           >
-            Your
+            your wallpaper
           </text>
-
-          {/* "Wallpaper." in slightly smaller weight */}
+ 
+          {/* "Wallpaper." -> "not ours" */}
           <text
             x="150" y="254"
             textAnchor="middle"
             fontFamily="'Playfair Display', serif"
-            fontSize="28"
+            fontSize="24"
             fontWeight="400"
-            fill="white"
+            fill="hsl(225,45%,32%)"
             opacity="0.80"
             letterSpacing="1"
           >
-            Wallpaper.
+            not ours
           </text>
-
+ 
           {/* Gold underline accent */}
           <rect x="110" y="262" width="80" height="2" rx="1" fill="hsl(38,55%,72%)" opacity="0.8"/>
         </svg>

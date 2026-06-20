@@ -29,7 +29,7 @@ const stepIcons = [
   </svg>,
 ];
 
-const stepHighlights: JSX.Element[] = [
+const stepHighlights: React.ReactNode[] = [
   <><strong className="font-semibold" style={{ color: "hsl(225 45% 32%)" }}>Tell us</strong> your vision</>,
   <>Share <strong className="font-semibold" style={{ color: "hsl(225 45% 32%)" }}>references</strong></>,
   <>We <strong className="font-semibold" style={{ color: "hsl(38 55% 48%)" }}>craft</strong> your wallpaper</>,

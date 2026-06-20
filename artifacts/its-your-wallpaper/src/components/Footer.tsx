@@ -1,6 +1,6 @@
 import { content } from "@/constants/content";
 import { Link } from "wouter";
-import { Instagram, ExternalLink, Mail } from "lucide-react";
+import { Instagram, ExternalLink } from "lucide-react";
 
 function GeometricBackground() {
   return (
@@ -116,49 +116,17 @@ export function Footer() {
             <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "hsl(38 55% 48%)" }}>
               Contact
             </p>
-            <a
-              href={`mailto:${content.footer.email}`}
-              className="flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
-              style={{ color: "hsl(225 45% 32%)" }}
-              data-testid="link-footer-email"
-            >
-              <Mail className="w-4 h-4 shrink-0" />
-              {content.footer.email}
-            </a>
-          </div>
-
-          {/* Social */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "hsl(38 55% 48%)" }}>
-              Follow Us
+            <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
+              We are going to contact for sure after your 1st order! 📞✨
             </p>
-            <a
-              href="https://instagram.com/itsyourwallpaper"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
-              style={{ color: "hsl(225 45% 32%)" }}
-              data-testid="link-footer-instagram"
-            >
-              <Instagram className="w-4 h-4 shrink-0" />
-              @itsyourwallpaper
-            </a>
-            <a
-              href="https://itsyourwallpaper.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
-              style={{ color: "hsl(225 45% 32%)" }}
-              data-testid="link-footer-website"
-            >
-              <ExternalLink className="w-4 h-4 shrink-0" />
-              itsyourwallpaper.in
-            </a>
           </div>
         </div>
 
-        <div className="border-t border-border/40 pt-6 text-center">
-          <p className="text-xs" style={{ color: "hsl(220 10% 60%)" }}>{content.footer.privacy}</p>
+        <div className="border-t border-border/40 pt-6 text-center space-y-2">
+          <p className="text-sm font-medium max-w-md mx-auto leading-relaxed" style={{ color: "hsl(225 45% 32%)" }}>
+            We are absolutely confident we can craft the perfect wallpaper for you! 🌟 So don’t stop here—let’s build exactly what you want! 💫
+          </p>
+          <p className="text-xs mt-1" style={{ color: "hsl(220 10% 60%)" }}>{content.footer.privacy}</p>
         </div>
       </div>
     </footer>

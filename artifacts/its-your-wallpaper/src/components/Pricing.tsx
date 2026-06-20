@@ -2,7 +2,11 @@ import { content } from "@/constants/content";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function Pricing() {
+interface PricingProps {
+  onSelectPlan?: (planName: string) => void;
+}
+
+export function Pricing({ onSelectPlan }: PricingProps) {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -85,7 +89,10 @@ export function Pricing() {
               </ul>
 
               <Button
-                onClick={() => scrollTo("request")}
+                onClick={() => {
+                  if (onSelectPlan) onSelectPlan(pkg.name);
+                  scrollTo("request");
+                }}
                 variant={i === 1 ? "default" : "outline"}
                 className="w-full rounded-full"
                 style={i === 1 ? { background: "hsl(225 45% 32%)", color: "white" } : {}}

@@ -26,13 +26,48 @@ export function NavRabbit() {
   const prevXRef = useRef(260);
   const [hopping, setHopping] = useState(false);
   const [showBubble, setShowBubble] = useState(false);
-  const [bubbleX, setBubbleX] = useState(260);
+  const [isCaught, setIsCaught] = useState(false);
+  const isCaughtRef = useRef(false);
   const dismissRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const moveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const setCaughtState = (val: boolean) => {
+    setIsCaught(val);
+    isCaughtRef.current = val;
+  };
+
+  const [bubbleMessage, setBubbleMessage] = useState({
+    title: "Hello cutie!",
+    desc: "Get a few wallpapers to feed me food",
+    icon: "🐰",
+    extra: "🥕✨"
+  });
+
+  const cuteCatchMessages = [
+    { title: "Catch me!", desc: "Can you click me before I hop away?", icon: "🐰", extra: "✨" },
+    { title: "Too slow!", desc: "Boing! Can't catch me here!", icon: "💨", extra: "🥕" },
+    { title: "Hop hop!", desc: "Try to tap me if you're fast enough!", icon: "⚡", extra: "💖" },
+    { title: "Peek-a-boo!", desc: "Catch me for a bunny hug!", icon: "🐰", extra: "🌸" },
+    { title: "Zoom!", desc: "Catch me if you can, human!", icon: "🤪", extra: "💨" }
+  ];
 
   const pickNext = () => {
-    const minX = 180;
-    const maxX = Math.min(window.innerWidth - 380, 680);
-    if (maxX <= minX) return;
+    if (isCaughtRef.current) return;
+    
+    // Dynamic boundaries that prevent stuck loops on small screens
+    let minX = 80;
+    let maxX = window.innerWidth - 100;
+    
+    if (window.innerWidth > 1000) {
+      minX = 180;
+      maxX = Math.min(window.innerWidth - 380, 680);
+    }
+    
+    if (maxX <= minX) {
+      minX = 20;
+      maxX = window.innerWidth > 40 ? window.innerWidth - 40 : 50;
+    }
+    
     const nextX = Math.floor(Math.random() * (maxX - minX)) + minX;
     const newDir = nextX >= prevXRef.current ? 1 : -1;
     prevXRef.current = nextX;
@@ -42,19 +77,97 @@ export function NavRabbit() {
   };
 
   useEffect(() => {
-    const t = setTimeout(pickNext, 600);
-    return () => clearTimeout(t);
+    moveTimeoutRef.current = setTimeout(pickNext, 600);
+    return () => {
+      if (moveTimeoutRef.current) clearTimeout(moveTimeoutRef.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => () => { if (dismissRef.current) clearTimeout(dismissRef.current); }, []);
+  useEffect(() => () => {
+    if (dismissRef.current) clearTimeout(dismissRef.current);
+    if (moveTimeoutRef.current) clearTimeout(moveTimeoutRef.current);
+  }, []);
+
+  // Interval to show a cute catch message every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isCaughtRef.current) return;
+      const randomMsg = cuteCatchMessages[Math.floor(Math.random() * cuteCatchMessages.length)];
+      setBubbleMessage(randomMsg);
+      setShowBubble(true);
+      
+      if (dismissRef.current) clearTimeout(dismissRef.current);
+      dismissRef.current = setTimeout(() => {
+        setShowBubble(false);
+      }, 2000);
+    }, 5000);
+
+    return () => {
+      clearInterval(interval);
+      if (dismissRef.current) clearTimeout(dismissRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCaught]);
+
+  const resumeHopping = () => {
+    if (!isCaughtRef.current) return;
+    setCaughtState(false);
+    setShowBubble(false);
+    
+    if (dismissRef.current) clearTimeout(dismissRef.current);
+    if (moveTimeoutRef.current) clearTimeout(moveTimeoutRef.current);
+
+    // Playful escape notification
+    setBubbleMessage({
+      title: "Zoom! 💨",
+      desc: "Hehehe, you can't hold me for long!",
+      icon: "🐰",
+      extra: "✨"
+    });
+    setShowBubble(true);
+    pickNext();
+
+    dismissRef.current = setTimeout(() => {
+      setShowBubble(false);
+    }, 2000);
+  };
 
   const handleClick = () => {
-    setBubbleX(x);
+    if (isCaughtRef.current) {
+      // Clicking a caught rabbit wakes it up immediately
+      resumeHopping();
+      return;
+    }
+    
+    setCaughtState(true);
+    setBubbleMessage({
+      title: "Got me! 🐰💖",
+      desc: "Please buy some wallpapers to feed me carrots! 🥕🥺",
+      icon: "🐰",
+      extra: "✨"
+    });
     setShowBubble(true);
     setHopping(true);
+
+    if (moveTimeoutRef.current) clearTimeout(moveTimeoutRef.current);
     if (dismissRef.current) clearTimeout(dismissRef.current);
-    dismissRef.current = setTimeout(() => setShowBubble(false), 4500);
+
+    dismissRef.current = setTimeout(() => {
+      setCaughtState(false);
+      
+      // Pick a random catch-me message to show as it resumes running
+      const randomMsg = cuteCatchMessages[Math.floor(Math.random() * cuteCatchMessages.length)];
+      setBubbleMessage(randomMsg);
+      setShowBubble(true);
+      
+      pickNext();
+
+      // Clear previous timeout and set to hide the new message after 2 seconds
+      dismissRef.current = setTimeout(() => {
+        setShowBubble(false);
+      }, 2000);
+    }, 4000);
   };
 
   const dist = Math.abs(x - prevXRef.current);
@@ -70,7 +183,7 @@ export function NavRabbit() {
           style={{
             position: "fixed",
             zIndex: 99999,
-            left: Math.min(Math.max(bubbleX - 14, 8), window.innerWidth - 230),
+            left: Math.min(Math.max(x - 14, 8), window.innerWidth - 230),
             top: 70,
           }}
           initial={{ opacity: 0, y: -8, scale: 0.85 }}
@@ -105,13 +218,13 @@ export function NavRabbit() {
               color: "hsl(220 20% 22%)",
             }}
           >
-            <span style={{ marginRight: 4 }}>🐰</span>
-            <strong style={{ color: "hsl(225 45% 28%)" }}>Hello cutie!</strong>
+            <span style={{ marginRight: 4 }}>{bubbleMessage.icon}</span>
+            <strong style={{ color: "hsl(225 45% 28%)" }}>{bubbleMessage.title}</strong>
             <br />
             <span style={{ color: "hsl(220 12% 40%)" }}>
-              Get a few wallpapers to feed me food
+              {bubbleMessage.desc}
             </span>{" "}
-            <span>🥕✨</span>
+            <span>{bubbleMessage.extra}</span>
           </div>
         </motion.div>
       )}
@@ -141,9 +254,12 @@ export function NavRabbit() {
         }}
         onAnimationComplete={() => {
           setHopping(false);
-          setTimeout(pickNext, 300 + Math.random() * 900);
+          if (!isCaughtRef.current) {
+            moveTimeoutRef.current = setTimeout(pickNext, 300 + Math.random() * 900);
+          }
         }}
         onClick={handleClick}
+        onMouseEnter={resumeHopping}
         title="Click me!"
       >
         <motion.div

@@ -3,7 +3,7 @@ export const content = {
     logo: "ItsYourWallpaper",
     navLinks: [
       { name: "How It Works", href: "#how-it-works" },
-      { name: "Stories", href: "#stories" },
+      { name: "Testimonials", href: "#testimonials" },
       { name: "Pricing", href: "#pricing" },
       { name: "Privacy", href: "#privacy" }
     ],
@@ -42,32 +42,6 @@ export const content = {
         number: "04",
         title: "Receive and refine",
         description: "Get your wallpaper and request small refinements until it feels perfect."
-      }
-    ]
-  },
-  stories: {
-    title: "Stories over pixels",
-    subtitle: "Real visions we've brought to screens.",
-    cards: [
-      {
-        intention: "A calm reminder of discipline.",
-        mood: "Quiet, minimal, structured",
-        result: "A soft monolithic architectural form in morning light."
-      },
-      {
-        intention: "A startup founder chasing financial freedom.",
-        mood: "Ambitious, expansive, warm",
-        result: "An abstract horizon line with deep gold and cream hues."
-      },
-      {
-        intention: "A student preparing for competitive exams.",
-        mood: "Focused, resilient, encouraging",
-        result: "A subtle path ascending through mist, kept very soft."
-      },
-      {
-        intention: "An anime fan wanting something personal.",
-        mood: "Nostalgic, cinematic, intimate",
-        result: "A painted train station scene at dusk, minus the characters."
       }
     ]
   },
